@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.massimoganz_commits.turni",
+    "sha256_cert_fingerprints": ["36:CD:72:16:4E:49:46:18:22:2E:3A:74:7A:85:D2:29:3B:3D:E5:9A:CF:2A:2D:75:E8:A9:59:54:45:2F:8D:BE"]
+  }
+}]
