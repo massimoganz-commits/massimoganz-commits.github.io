@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><title>Massi AI</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Massi crea app Android, siti e assistenti AI su misura. Prova tre piccole app dimostrative."><link rel="icon" href="icon-192.png">
+<style>
+@font-face{font-family:RD;src:url(fonts/red-hat-display-latin-800-normal.woff2);font-weight:800;font-display:swap}@font-face{font-family:RT;src:url(fonts/red-hat-text-latin-400-normal.woff2);font-display:swap}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#0b1433;color:#eef1ff;color-scheme:dark;font:17px/1.55 RT,system-ui,sans-serif}
+.w{max-width:1100px;margin:auto;padding:clamp(28px,5vw,60px) max(5vw,16px)}h1,h2,h3{font:800 clamp(34px,6vw,54px)/1.05 RD,sans-serif;margin:0 0 14px;text-wrap:balance}h2{font-size:clamp(27px,4vw,36px)}h3{font-size:22px}p{margin:0 0 16px;max-width:60ch}
+.top{display:grid;grid-template-columns:1.4fr 1fr;gap:30px;align-items:center}.top img{width:min(100%,300px);justify-self:center}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px;align-items:start}.a{background:#16245a;border-radius:20px;padding:20px}
+button,.b{font:inherit;font-weight:700;min-height:48px;border:0;border-radius:12px;background:#26357a;color:#eef1ff;cursor:pointer}.p{background:#f7e463;color:#0b1433;padding:0 22px}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #4fc1c6;outline-offset:2px}
+.k{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#d{background:#0b1433;border-radius:12px;padding:10px 14px;text-align:right;font:800 30px/1.3 RD,sans-serif;margin-bottom:10px;overflow-x:auto;white-space:nowrap}.o{background:#3b4fd8}
+.t{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.t button{aspect-ratio:1;font:800 44px RD,sans-serif;background:#0b1433}.x{color:#f7e463}.y{color:#4fc1c6}.s{min-height:27px;margin:12px 0}
+.r{display:flex;flex-wrap:wrap;gap:8px}.r button{padding:0 14px}#c{font:800 60px/1.2 RD,sans-serif;text-align:center;font-variant-numeric:tabular-nums}
+form{display:grid;gap:12px;max-width:560px}label{display:grid;gap:4px}input,textarea{font:inherit;color:inherit;background:#0b1433;border:1px solid #7f8bc4;border-radius:12px;padding:11px}.h{display:none}
+@media(max-width:640px){.top{grid-template-columns:1fr}.top img{width:180px;grid-row:1}}
+</style></head><body><main>
+<section class="w top"><div><h1>App, siti e assistenti AI su misura</h1><p>Sono Massi. Creo app Android, siti e assistenti per persone e piccole attività. Qui sotto trovi tre esempi semplici da provare. Le app complete le mostro su richiesta.</p><a class="b p" style="display:inline-grid;place-items:center;text-decoration:none" href="#contatti">Chiedi una dimostrazione</a></div><img src="mascotte.png" alt=""></section>
+<section class="w" style="padding-top:0"><h2>Prova</h2><div class="apps">
+<div class="a"><h3>Calcolatrice</h3><div id="d" role="status">0</div><div class="k" id="k"></div></div>
+<div class="a"><h3>Tris</h3><div class="t" id="t"></div><p class="s" id="s" role="status">Tocca una casella: tu sei la X.</p><button class="p" id="n">Nuova partita</button></div>
+<div class="a"><h3>Timer della pasta</h3><div id="c" role="timer">09:00</div><div class="r" id="r"></div><p class="s" id="m" role="status">Scegli la pasta e butta giù.</p><button class="p" id="g">Avvia</button></div></div></section>
+<section style="background:#101c45"><div class="w" id="contatti"><h2>Scrivi a Massi</h2><p>Dimmi che cosa ti serve: ti rispondo all’email che lasci qui.</p>
+<form method="POST" action="https://formsubmit.co/d390c3135fa1e8b48659df37ad3d1357"><input type="hidden" name="_subject" value="Richiesta dalla vetrina Massi AI"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="https://massimoganz-commits.github.io/?inviato=1#contatti"><input class="h" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label>Il tuo nome<input id="f1" name="nome" required maxlength="80" autocomplete="name"></label><label>La tua email<input id="f2" name="email" type="email" required maxlength="120" autocomplete="email"></label><label>Messaggio<textarea id="f3" name="messaggio" rows="4" required maxlength="3000"></textarea></label><button class="p">Invia messaggio</button><p id="q" role="status"></p></form></div></section></main>
+<script>{
+const $=i=>document.getElementById(i);
+// calcolatrice
+let v='0',a=null,op='',fr=true;const show=x=>$('d').textContent=x.replace('.',','),fmt=n=>Number.isFinite(n)?String(+n.toPrecision(12)):'Errore';
+const calc=()=>{const x=a,y=+v;return op==='+'?x+y:op==='−'?x-y:op==='×'?x*y:y===0?NaN:x/y};
+function key(k){if(v==='Errore')k==='C'||(v='0',a=null,op='',fr=true);
+ if(/\d/.test(k)){v=fr||v==='0'?k:v.length<12?v+k:v;fr=false}else if(k===','){if(fr){v='0';fr=false}if(!v.includes('.'))v+='.'}
+ else if(k==='C'){v='0';a=null;op='';fr=true}else if(k==='⌫'){v=fr||v.length<2||v.length===2&&v[0]==='-'?'0':v.slice(0,-1)}else if(k==='±'){v=v==='0'?v:v[0]==='-'?v.slice(1):'-'+v}
+ else if(k==='='){if(op&&a!==null){v=fmt(calc());a=null;op='';fr=true}}else{if(op&&a!==null&&!fr)v=fmt(calc());if(v!=='Errore'){a=+v;op=k}fr=true}show(v)}
+$('k').innerHTML=['C','±','⌫','÷','7','8','9','×','4','5','6','−','1','2','3','+','0',',','='].map(k=>`<button class="${'÷×−+='.includes(k)?'o':''}" ${k==='='?'style="grid-column:span 2"':''} aria-label="${{'⌫':'Cancella una cifra','±':'Cambia segno',C:'Azzera'}[k]||k}">${k}</button>`).join('');$('k').onclick=e=>e.target.tagName==='BUTTON'&&key(e.target.textContent);
+// tris
+const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];let b;const win=p=>L.some(l=>l.every(i=>b[i]===p)),free=()=>[0,1,2,3,4,5,6,7,8].filter(i=>!b[i]);
+const best=p=>free().find(i=>{b[i]=p;const w=win(p);b[i]='';return w});
+function draw(m){$('t').innerHTML=b.map((x,i)=>`<button data-i="${i}" class="${x==='X'?'x':'y'}" aria-label="Casella ${i+1}${x?', '+x:', vuota'}">${x}</button>`).join('');if(m)$('s').textContent=m}
+function fresh(){b=Array(9).fill('');draw('Tocca una casella: tu sei la X.')}
+$('t').onclick=e=>{const i=e.target.dataset.i;if(i===undefined||b[i]||win('X')||win('O'))return;b[i]='X';if(win('X'))return draw('Hai vinto!');if(!free().length)return draw('Pareggio.');const f=free(),z=best('O')??best('X')??(b[4]?f[Math.floor(Math.random()*f.length)]:4);b[z]='O';draw(win('O')?'Ho vinto io. Rivincita?':!free().length?'Pareggio.':'Tocca a te.')};$('n').onclick=fresh;fresh();
+// timer: conta sull'orologio, così resta giusto anche con lo schermo spento
+const P=[['Spaghetti',9],['Penne',11],['Fusilli',10],['Uovo sodo',8]];let left=540,end=0,iv,ac;const tx=()=>$('c').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
+$('r').innerHTML=P.map((x,i)=>`<button data-i="${i}">${x[0]}, ${x[1]} min</button>`).join('');const stop=()=>{clearInterval(iv);end=0;$('g').textContent='Avvia'};
+$('r').onclick=e=>{const x=P[e.target.dataset.i];if(!x)return;stop();left=x[1]*60;tx();$('m').textContent=x[0]+': pronti.'};
+function tk(){left=Math.max(0,Math.ceil((end-Date.now())/1e3));tx();if(!left){stop();$('m').textContent='È pronta, scola!';try{for(let i=0;i<6;i++){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=i%2?660:880;g.gain.value=.12;o.connect(g).connect(ac.destination);o.start(ac.currentTime+i*.25);o.stop(ac.currentTime+i*.25+.2)}}catch{}}}
+$('g').onclick=()=>{if(end){tk();if(end){stop();$('g').textContent='Riprendi'}return}if(!left)return;try{ac=ac||new AudioContext();ac.resume()}catch{}end=Date.now()+left*1e3;iv=setInterval(tk,250);$('g').textContent='Pausa';$('m').textContent='In cottura.'};
+if(new URLSearchParams(location.search).get('inviato'))$('q').textContent='Messaggio inviato. Grazie!';
+}</script></body></html>
