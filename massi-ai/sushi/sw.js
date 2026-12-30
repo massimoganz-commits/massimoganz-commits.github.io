@@ -14,6 +14,7 @@ async function scorta(){try{const c=await caches.open(C),buoni=new Set(Object.va
  for(const[p,[n,l]]of Object.entries(mappa))if(l<3e6&&!/\.mp3$/.test(p))await prendi(n).catch(()=>{})}catch(e){}}
 async function accesso(q){const c=await caches.open(C);try{const r=await fetch(q.url.split(/[?#]/)[0],{cache:'no-cache'});if(r.ok)c.put(url('accesso'),r.clone());return r}catch(e){return(await c.match(url('accesso')))||Response.error()}}
 async function servi(e){const q=e.request,u=new URL(q.url);const fuori=!q.url.startsWith(self.registration.scope);let p=fuori?'../'+decodeURIComponent(u.pathname.slice(new URL(CASA).pathname.length)):decodeURIComponent(u.pathname.slice(new URL(self.registration.scope).pathname.length));if(p===''||p.endsWith('/'))p+='index.html';
+ if(/^d\//.test(p)||p==='../serratura.bin')return fetch(q);
  if(PUB.includes(p)){const c=await caches.open(C);try{const r=await fetch(q);if(r.status===200)c.put(url(p),r.clone());return r}catch(x){return(await c.match(url(p)))||Response.error()}}
  const nav=q.mode==='navigate';
  if(nav&&u.searchParams.has('esci')){await op('readwrite',o=>o.delete('k'));mappa=null;return accesso(q)}

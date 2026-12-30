@@ -3,16 +3,16 @@
 const SU='',$=i=>document.getElementById(i);
 const metti=k=>new Promise((s,n)=>{const r=indexedDB.open('serratura',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onerror=()=>n(r.error);r.onsuccess=()=>{const t=r.result.transaction('k','readwrite');t.objectStore('k').put(k,'k');t.oncomplete=()=>{r.result.close();s()};t.onerror=()=>n(t.error)}});
 const leggi=()=>new Promise(s=>{const r=indexedDB.open('serratura',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onerror=()=>s();r.onsuccess=()=>{const q=r.result.transaction('k').objectStore('k').get('k');q.onsuccess=()=>{r.result.close();s(q.result)};q.onerror=()=>s()}});
-async function dentro(){await navigator.serviceWorker.register(SU+'sw.js',{updateViaCache:'none'});await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise(s=>{navigator.serviceWorker.addEventListener('controllerchange',s,{once:true});setTimeout(s,4000)});
+async function dentro(){const g=await navigator.serviceWorker.register(SU+'sw.js',{updateViaCache:'none'});await g.update().catch(()=>{});const w=g.installing||g.waiting;if(w&&w.state!=='activated')await new Promise(s=>{w.addEventListener('statechange',()=>{if(w.state==='activated'||w.state==='redundant')s()});setTimeout(s,8000)});await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise(s=>{navigator.serviceWorker.addEventListener('controllerchange',s,{once:true});setTimeout(s,4000)});
  const n=+sessionStorage.serr||0;if(n>2){sessionStorage.removeItem('serr');$('s').textContent='Non riesco ad aprire l’app. Chiudi e riapri la pagina.';return}sessionStorage.serr=n+1;if(new URLSearchParams(location.search).has('esci'))location.replace(location.pathname);else location.reload()}
-async function apri(k){const r=await fetch(SU+'d/m',{cache:'no-cache'});if(!r.ok)throw Error('rete');const b=await r.arrayBuffer();await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))}
+async function apri(k){const r=await fetch(SU+'../serratura.bin',{cache:'no-store'});if(!r.ok)throw Error('file '+r.status);const b=await r.arrayBuffer();await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},k,b.slice(12))}
 $('v').onclick=()=>{const m=$('p').type==='password';$('p').type=m?'text':'password';$('v').textContent=m?'Nascondi password':'Mostra password'};
 document.querySelector('form').onsubmit=async e=>{e.preventDefault();$('s').textContent='';$('b').disabled=true;$('b').textContent='Apro…';sessionStorage.removeItem('serr');
  try{if(!('serviceWorker'in navigator)||!crypto.subtle)throw Error('vecchio');
   const m=await crypto.subtle.importKey('raw',new TextEncoder().encode($('p').value.trim().toLowerCase()),'PBKDF2',false,['deriveKey']);
   const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:Uint8Array.from(atob('lCysEtMOaEIaQGatXDOrMQ=='),c=>c.charCodeAt(0)),iterations:1000000},m,{name:'AES-GCM',length:256},false,['decrypt']);
   await apri(k);await metti(k);await dentro()}
- catch(x){$('s').textContent=x.name==='OperationError'?'Password sbagliata, riprova.':x.message==='vecchio'?'Questo browser non è adatto: usa Chrome aggiornato.':'Non c’è rete: riprova tra poco.'}
+ catch(x){$('s').textContent=x.name==='OperationError'?'Password sbagliata, riprova.':x.message==='vecchio'?'Questo browser non è adatto: usa Chrome aggiornato.':!navigator.onLine?'Non c’è rete: riprova tra poco.':'Password non controllata, errore: '+x.name+' '+x.message}
  $('b').disabled=false;$('b').textContent='Entra'};
 (async()=>{if(new URLSearchParams(location.search).has('esci'))return;const k=await leggi();if(!k)return;try{await apri(k);await dentro()}catch(e){}})();
 </script></body></html>
